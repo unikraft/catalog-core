@@ -16,3 +16,4 @@ test -d repos/libs/redis || git clone https://github.com/unikraft/lib-redis repo
 test -d repos/libs/wamr || git clone https://github.com/unikraft/lib-wamr repos/libs/wamr
 test -d repos/libs/sqlite || git clone https://github.com/unikraft/lib-sqlite repos/libs/sqlite
 test -d repos/libs/ruby || git clone https://github.com/unikraft/lib-ruby repos/libs/ruby
+test -d repos/libs/lua || git clone https://github.com/unikraft/lib-lua repos/libs/lua
