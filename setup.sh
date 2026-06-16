@@ -16,3 +16,8 @@ test -d repos/libs/redis || git clone https://github.com/unikraft/lib-redis repo
 test -d repos/libs/wamr || git clone https://github.com/unikraft/lib-wamr repos/libs/wamr
 test -d repos/libs/sqlite || git clone https://github.com/unikraft/lib-sqlite repos/libs/sqlite
 test -d repos/libs/ruby || git clone https://github.com/unikraft/lib-ruby repos/libs/ruby
+
+# dnsmasq deps. Pinned to feature-branch forks until upstreamed
+
+test -d repos/libs/nettle || git clone -b musl-hogweed-dnssec https://github.com/vTusharr/lib-nettle repos/libs/nettle
+test -d repos/libs/dnsmasq || git clone -b dnsmasq-port https://github.com/vTusharr/lib-dnsmasq repos/libs/dnsmasq
