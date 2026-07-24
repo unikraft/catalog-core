@@ -17,6 +17,14 @@ cd <application-directory>
 
 Inside the directory, follow the instructions in the application `README.md`.
 
+To check out the repositories cloned by `setup.sh` at a given Unikraft release, run `checkout-to-release.sh` with the release version (e.g. `0.20.0` or `RELEASE-0.20.0`):
+
+```console
+./checkout-to-release.sh 0.20.0
+```
+
+Repositories without that release are checked out at the closest older `RELEASE-*` tag.
+
 Before and while you are using this catalog, read about the [internals of Unikraft](https://unikraft.org/docs/internals).
 
 ## Requirements
