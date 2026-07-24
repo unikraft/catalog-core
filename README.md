@@ -17,6 +17,33 @@ cd <application-directory>
 
 Inside the directory, follow the instructions in the application `README.md`.
 
+To check out the repositories cloned by `setup.sh` at a given Unikraft release, run `checkout-to-release.sh` with the release version (e.g. `0.20.0` or `RELEASE-0.20.0`):
+
+```console
+./checkout-to-release.sh 0.20.0
+```
+
+The version must be a full Unikraft release (e.g. `0.20.0`, not `0.20`); otherwise the script exits with an error and lists the known releases.
+
+Repositories without that release are checked out at the closest older `RELEASE-*` tag.
+Repositories with no older `RELEASE-*` tag are skipped, and the script exits with an error.
+Repositories without any `RELEASE-*` tag are skipped.
+A summary of these repositories is printed at the end of the output.
+If tags cannot be fetched (e.g. no network), the tags already available locally are used.
+
+The repositories are left in detached HEAD state.
+To go back to the development branch of a repository, check out `staging`:
+
+```console
+git -C repos/<repository> checkout staging
+```
+
+The applications in this repository are developed against `staging`.
+A release checkout reproduces an older release, and some applications may not build or run with it.
+Older releases may also need an older compiler (e.g. `0.21.0` does not build with GCC 15).
+Pass it as `CC` to `make` (`make CC=gcc-<version>`) or to the build scripts (`CC=/usr/bin/gcc-<version> ./.scripts/build/<plat>.<arch>`, see each application's `.scripts/README.md`).
+For AArch64, use the matching cross-compiler (`CC=/usr/bin/aarch64-linux-gnu-gcc-<version>`).
+
 Before and while you are using this catalog, read about the [internals of Unikraft](https://unikraft.org/docs/internals).
 
 ## Requirements
