@@ -1,0 +1,29 @@
+#!/bin/sh
+
+if test ! -f initrd.cpio; then
+    echo "No initrd.cpio file found." 1>&2
+    echo "Did you run the build script?" 1>&2
+    exit 1
+fi
+
+base_kernel="workdir/base/build/elfloader_qemu-x86_64"
+if test ! -f "$base_kernel"; then
+    echo "No kernel file $base_kernel." 1>&2
+    echo "Did you run the build script?" 1>&2
+    exit 1
+fi
+
+. ../.scripts/cleanup.sh
+# Create bridge interface for QEMU networking.
+uk_setup_bridge "$UK_BRIDGE" "172.44.0.1/24" || exit 1
+trap uk_teardown_created_ifaces EXIT
+trap 'uk_teardown_created_ifaces; exit 130' INT TERM
+
+sudo qemu-system-x86_64 \
+    -nographic \
+    -m 2048 \
+    -cpu max \
+    -netdev bridge,id=en0,br="$UK_BRIDGE" -device virtio-net-pci,netdev=en0 \
+    -append "traefik netdev.ip=172.44.0.2/24:172.44.0.1::: vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] -- /usr/local/bin/traefik --providers.file.watch=false --providers.file.filename=/etc/traefik/config.yml --api.insecure=true" \
+    -kernel "$base_kernel" \
+    -initrd ./initrd.cpio

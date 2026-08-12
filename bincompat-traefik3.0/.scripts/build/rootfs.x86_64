@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# Only replace initrd.cpio once the new archive is complete.
+docker build -o ./rootfs -f Dockerfile . &&
+./workdir/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio
