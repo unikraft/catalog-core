@@ -1,6 +1,6 @@
 #!/bin/sh
 
-to_test="c-fs c-hello c-http cpp-hello cpp-http elfloader-basic elfloader-net nginx python3-hello redis bincompat-c-hello bincompat-c-http bincompat-go-httpbingo bincompat-haproxy bincompat-lua-hello sqlite"
+to_test="c-fs c-hello c-http cpp-hello cpp-http elfloader-basic elfloader-net nginx python3-hello redis bincompat-c-hello bincompat-c-http bincompat-go-httpbingo bincompat-haproxy bincompat-httpserver-rust1.75 bincompat-lua-hello sqlite"
 
 if test $# -eq 1; then
     to_test="$1"
