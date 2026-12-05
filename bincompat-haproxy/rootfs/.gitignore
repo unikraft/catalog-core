@@ -1,0 +1,9 @@
+/usr/
+/lib/
+/lib64/
+/.dockerenv
+/etc/hostname
+/etc/hosts
+/etc/mtab
+/etc/resolv.conf
+/rootfs.tar
