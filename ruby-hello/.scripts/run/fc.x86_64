@@ -1,0 +1,17 @@
+#!/bin/sh
+
+if test ! -f "workdir/build/ruby-hello_fc-x86_64"; then
+    echo "No kernel file workdir/build/ruby-hello_fc-x86_64." 1>&2
+    echo "Did you run ./.scripts/build/fc.x86_64 ?" 1>&2
+    exit 1
+fi
+
+. ./.scripts/common.sh
+build_initrd linux/amd64 || exit 1
+
+# Remove previously created files.
+rm -f firecracker.socket
+
+exec firecracker-x86_64 \
+        --api-sock firecracker.socket \
+        --config-file fc.x86_64.json

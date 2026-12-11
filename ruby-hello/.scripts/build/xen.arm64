@@ -1,0 +1,4 @@
+#!/bin/sh
+
+. ./.scripts/common.sh
+build_ruby xen.arm64

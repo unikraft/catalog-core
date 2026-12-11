@@ -1,0 +1,19 @@
+#!/bin/sh
+
+if test ! -f "workdir/build/ruby-hello_qemu-x86_64"; then
+    echo "No kernel file workdir/build/ruby-hello_qemu-x86_64." 1>&2
+    echo "Did you run ./.scripts/build/qemu.x86_64 ?" 1>&2
+    exit 1
+fi
+
+. ./.scripts/common.sh
+build_initrd linux/amd64 || exit 1
+
+exec qemu-system-x86_64 \
+    -nographic \
+    -m 512 \
+    -cpu max \
+    -append "ruby-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ RUBYLIB=\"/usr/local/lib/ruby/4.0.0:/usr/local/lib/ruby/4.0.0/x86_64-linux\" ] -- /app/helloworld.rb" \
+    -kernel workdir/build/ruby-hello_qemu-x86_64 \
+    -initrd ./initrd.cpio \
+    < /dev/null
