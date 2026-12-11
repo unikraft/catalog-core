@@ -7,59 +7,28 @@ Make sure you installed the [requirements](../README.md#requirements).
 Note that the Ruby interpreter is not self-contained: it loads its standard library from the root filesystem at runtime.
 This means the filesystem steps below are mandatory, not optional.
 
-## Quick Setup (aka TLDR)
+## Quick Setup with Scripts
 
-For a quick setup, run the commands below.
-Note that you still need to install the [requirements](../README.md#requirements).
-Before everything, make sure you run the [top-level `setup.sh` script](../setup.sh).
-
-To build and run the application for `x86_64`, use the commands below:
+After running the [catalog setup script](../setup.sh), run these commands from
+the `ruby-hello/` directory:
 
 ```console
 ./setup.sh
-make distclean
-make menuconfig
-make -j $(nproc)
-test -d ./rootfs/ || docker build -o ./rootfs -f Dockerfile .
-test -f initrd.cpio || ./workdir/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
-qemu-system-x86_64 \
-    -nographic \
-    -m 512 \
-    -cpu max \
-    -append "ruby-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ RUBYLIB=\"/usr/local/lib/ruby/4.0.0:/usr/local/lib/ruby/4.0.0/x86_64-linux\" ] -- /app/helloworld.rb" \
-    -kernel workdir/build/ruby-hello_qemu-x86_64 \
-    -initrd ./initrd.cpio
+./.scripts/build/qemu.x86_64
+./.scripts/run/qemu.x86_64
 ```
 
-In the `make menuconfig` step, select `x86_64` as the architecture and `KVM guest` as the platform, then go back to the `Architecture Selection` menu entry and update the `Stack size page order` to `10`.
-Ruby needs a larger stack than the default.
+For AArch64, use `qemu.arm64` in the build and run commands.
 
-This will configure, build and run Ruby Hello on Unikraft.
-You can see how to test it in the ["Test" section](#test).
-To close the virtual machine, see the instructions in the ["Close QEMU" section](#close-qemu).
+The build scripts use defconfigs with the larger stack Ruby needs. The run
+scripts build an architecture-matched Docker root filesystem, pack the initrd,
+and start the guest. The initial build can take a long time because it first
+builds Ruby for the host, then compiles Ruby for Unikraft. One build reported
+in [issue #129](https://github.com/unikraft/catalog-core/issues/129) took about
+40 minutes on two cores.
 
-To do the same for `AArch64`, run the commands below:
-
-```console
-./setup.sh
-make distclean
-make menuconfig
-make -j $(nproc)
-test -d ./rootfs/ || docker build -o ./rootfs -f Dockerfile .
-test -f initrd.cpio || ./workdir/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
-qemu-system-aarch64 \
-    -nographic \
-    -machine virt \
-    -m 512 \
-    -cpu max \
-    -append "ruby-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ RUBYLIB=\"/usr/local/lib/ruby/4.0.0:/usr/local/lib/ruby/4.0.0/aarch64-linux\" ] -- /app/helloworld.rb" \
-    -kernel workdir/build/ruby-hello_qemu-arm64 \
-    -initrd ./initrd.cpio
-```
-
-Similar to the `x86_64` build, this will configure, build and run Ruby Hello on Unikraft.
-
-Information about every step and about other types of builds is detailed below.
+See the [script reference](.scripts/README.md) for Firecracker, Xen, and
+compiler options.
 
 ## Set Up
 
@@ -101,6 +70,7 @@ make menuconfig
 
 In the console menu interface, choose the target architecture (x86_64 or ARMv8) and platform (Xen or KVM/QEMU or KVM/Firecracker).
 After choosing the target architecture and the platform, go back to the `Architecture Selection` menu entry and update the `Stack size page order` to `10`.
+Ruby also needs a random seed at boot: for ARMv8 and for Xen, set the `CONFIG_LIBUKRANDOM_*` options described in the [Random Seed](.scripts/README.md#random-seed) section.
 Then save the configuration.
 
 The end result will be the creation of the `.config` configuration file.
@@ -155,6 +125,9 @@ First create the root filesystem from the [`Dockerfile`](Dockerfile) into the `.
 rm -fr ./rootfs
 docker build -o ./rootfs -f Dockerfile .
 ```
+
+This uses the architecture of the host.
+To create the filesystem for another architecture, pass the `--platform` option, for example `--platform linux/arm64`.
 
 The [`Dockerfile`](Dockerfile) removes the `*.so` extension files shipped in the `ruby` image.
 On Unikraft the extensions are statically linked into the unikernel, and Ruby would otherwise try to load the shared objects it finds in `RUBYLIB` first, failing with a `LoadError`.
@@ -241,6 +214,8 @@ sudo xl create -c xen.x86_64.cfg
 
 You need to use `sudo` or the `root` account to run Xen.
 
+Note that the Xen/x86_64 image builds, but does not run yet: it crashes when Ruby creates a thread, because of an issue in the Unikraft core.
+
 ### Run on Xen/ARM64
 
 ```console
@@ -250,6 +225,16 @@ sudo xl create -c xen.arm64.cfg
 You need to use `sudo` or the `root` account to run Xen.
 
 ## Test
+
+Run the [test scripts](.scripts/test/README.md) from the application directory:
+
+```console
+./.scripts/test/all.sh qemu.x86_64
+./.scripts/test/all.sh
+```
+
+The first command tests just QEMU on x86_64. The second runs the build and test
+matrix, which requires the documented toolchains for both architectures.
 
 The application prints a single line:
 
