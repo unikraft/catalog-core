@@ -1,6 +1,6 @@
 #!/bin/sh
 
-config="scripts/run/fc-x86_64-initrd.json"
+config=".scripts/run/fc-x86_64-initrd.json"
 
 if test $# -eq 1; then
     config="$1"
