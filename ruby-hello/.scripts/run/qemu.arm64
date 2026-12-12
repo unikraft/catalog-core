@@ -1,0 +1,20 @@
+#!/bin/sh
+
+if test ! -f "workdir/build/ruby-hello_qemu-arm64"; then
+    echo "No kernel file workdir/build/ruby-hello_qemu-arm64." 1>&2
+    echo "Did you run ./.scripts/build/qemu.arm64 ?" 1>&2
+    exit 1
+fi
+
+. ./.scripts/common.sh
+build_initrd linux/arm64 || exit 1
+
+exec qemu-system-aarch64 \
+    -nographic \
+    -machine virt \
+    -m 512 \
+    -cpu max \
+    -append "ruby-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ RUBYLIB=\"/usr/local/lib/ruby/4.0.0:/usr/local/lib/ruby/4.0.0/aarch64-linux\" ] -- /app/helloworld.rb" \
+    -kernel workdir/build/ruby-hello_qemu-arm64 \
+    -initrd ./initrd.cpio \
+    < /dev/null
