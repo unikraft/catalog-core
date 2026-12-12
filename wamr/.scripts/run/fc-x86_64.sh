@@ -22,8 +22,6 @@ find -depth -print | tac | bsdcpio -o --format newc > "$old"/rootfs.cpio
 cd "$old"
 
 # Remove previously created files.
-sudo rm -f /tmp/firecracker.log
-> /tmp/firecracker.log
 sudo rm -f /tmp/firecracker.socket
 firecracker-x86_64 \
         --api-sock /tmp/firecracker.socket \
