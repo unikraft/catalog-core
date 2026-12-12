@@ -194,7 +194,7 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-             Prometheus 0.14.0~14b1ee3d
+                 Ijiraq 0.21.0~7a2cdc15
 Hello world!
 buf ptr: 0x400002b0
 buf: 1234
@@ -264,7 +264,7 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-             Prometheus 0.14.0~14b1ee3d
+                 Ijiraq 0.21.0~7a2cdc15
 Hello world!
 buf ptr: 0x400002b0
 buf: 1234
