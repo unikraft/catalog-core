@@ -1,14 +1,16 @@
 #!/bin/sh
 
-rm -rf initrd.cpio initrd/
+rm -rf initrd/
 make -C rootfs/ clean || exit 1
 make -C rootfs/ || exit 1
 
-mkdir -p initrd/dev initrd/proc initrd/sys initrd/tmp
-chmod 1777 initrd/tmp
+mkdir -p initrd/dev initrd/proc initrd/sys initrd/tmp || exit 1
+chmod 1777 initrd/tmp || exit 1
 cp -a rootfs/usr rootfs/lib rootfs/lib64 rootfs/etc initrd/ || exit 1
 
-./workdir/unikraft/support/scripts/mkcpio initrd.cpio ./initrd/
+# Only replace initrd.cpio once the new archive is complete.
+./workdir/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./initrd/ &&
+mv initrd.tmp.cpio initrd.cpio
 status=$?
 rm -rf initrd/
 exit "$status"

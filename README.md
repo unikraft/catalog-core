@@ -186,6 +186,8 @@ git checkout -b scripts origin/scripts
 
 Then use the scripts in the `.scripts/` directory of each application.
 The build scripts are in the `.scripts/build/` directory and the run scripts are in the `.scripts/run/` directory.
+If preparing the filesystem fails, the scripts stop and keep the `initrd.cpio` file from the previous build.
+Fix the error and build again before running the application, otherwise it may start with the old filesystem.
 
 See instructions in the `.scripts/README.md` file about running scripts.
 As noted in `.scripts/README.md` file, scripts are run from the application directory.

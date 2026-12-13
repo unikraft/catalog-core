@@ -7,11 +7,12 @@ if test ! -f "workdir/build/elfloader_qemu-x86_64"; then
 fi
 
 # Build ELFs.
-make -C rootfs/
+make -C rootfs/ || exit 1
 
 # Pack filesystem as an initial ramdisk CPIO file.
-rm -f initrd.cpio
-../repos/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
+# Only replace initrd.cpio once the new archive is complete.
+../repos/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio || exit 1
 
 qemu-system-x86_64 \
     -nographic \
