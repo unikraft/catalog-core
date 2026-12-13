@@ -214,14 +214,14 @@ Hello from HAProxy on Unikraft!
 
 ### Forcefully Terminating a Machine
 
-`./.scripts/run/qemu.x86_64` redirects stdin from `/dev/null`, so that a run started
-in the background is not suspended by a `SIGTTIN` signal, like the other QEMU run
-scripts in this repository. As a consequence, the `Ctrl+a x` shortcut is not
-available; stop the machine from another console with
-`sudo pkill -f /etc/haproxy/haproxy.conf`.
+To close the QEMU virtual machine, use the `Ctrl+a x` keyboard shortcut;
+that is press the `Ctrl` and `a` keys at the same time and then, separately, press the `x` key.
 
-When QEMU is started with the manual command above, `Ctrl+a x` works as usual: press
-the `Ctrl` and `a` keys at the same time and then, separately, press the `x` key.
+If QEMU runs in the background, stop it from another console:
+
+```console
+sudo pkill -f /etc/haproxy/haproxy.conf
+```
 
 ## HAProxy Configuration
 

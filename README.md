@@ -162,6 +162,13 @@ The build scripts are in the `.scripts/build/` directory and the run scripts are
 See instructions in the `.scripts/README.md` file about running scripts.
 As noted in `.scripts/README.md` file, scripts are run from the application directory.
 
+To run a QEMU run script in the background, redirect its standard input.
+Otherwise, QEMU is stopped when it tries to access the terminal:
+
+```console
+./.scripts/run/qemu.x86_64 < /dev/null &
+```
+
 ### Testing
 
 To test applications, switch to the `test` branch of the repository:

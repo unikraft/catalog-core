@@ -19,5 +19,4 @@ qemu-system-x86_64 \
     -cpu max \
     -append "elfloader_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] -- /usr/bin/lua /src/hello.lua" \
     -kernel "$base_kernel" \
-    -initrd ./initrd.cpio \
-    < /dev/null
+    -initrd ./initrd.cpio
