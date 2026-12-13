@@ -160,7 +160,6 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-                Calypso 0.17.0~de0e3519
 ...
 [    1.121866] CRIT: [libukvmem] <pagefault.c @   43> Cannot handle write page fault at 0x.
 [    1.124195] CRIT: [libkvmplat] <trace.c @   41> RIP: 00000010010a32c5 CS: 0008

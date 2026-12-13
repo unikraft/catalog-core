@@ -2,6 +2,7 @@
 
 This is a catalog of Unikraft applications that are set up, configured, built and run using first principles tools: Make, GCC, Clang, Kconfig, QEMU, Firecracker, Xen.
 Each directory belongs to a given application and it typically consists of source code, `Makefile`, `Makefile.uk`, filesystem and a `README.md` file with instructions.
+When documenting sample outputs in an application `README.md`, keep the `Powered by` Unikraft ASCII logo but omit the Unikraft release name, version, and commit hash line (which depends on the Unikraft checkout).
 
 This catalog is targeted towards Unikraft core developers (i.e. developers of [`unikraft` core repository](https://github.com/unikraft/unikraft) or [library repositories](https://github.com/search?q=topic%3Alibrary+org%3Aunikraft&type=Repositories)), maintainers, testers and those who want to learn about the [internals of Unikraft](https://unikraft.org/docs/internals).
 Application and tooling developers and general users should use the [official `catalog` repository](https://github.com/unikraft/catalog).

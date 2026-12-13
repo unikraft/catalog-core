@@ -175,7 +175,6 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-                 Helene 0.18.0~424eb3d9
 ```
 
 This means that Redis is running on Unikraft, waiting for connections.
