@@ -26,7 +26,7 @@ clean_up()
 start_instance()
 {
     # Start instance.
-    setsid --fork "$start_command" 1>&2 &
+    setsid --fork "$start_command" < /dev/null 1>&2 &
     if test $? -ne 0; then
         echo "Cannot start instance" 1>&2
         echo "FAILED"

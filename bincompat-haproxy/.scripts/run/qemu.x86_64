@@ -28,5 +28,4 @@ sudo qemu-system-x86_64 \
     -netdev bridge,id=en0,br="$bridge" -device virtio-net-pci,netdev=en0 \
     -append "elfloader_qemu-x86_64 netdev.ip=$guest_ip/24:$host_ip::: vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] -- /usr/bin/haproxy -db -f /etc/haproxy/haproxy.conf" \
     -kernel "$base_kernel" \
-    -initrd ./initrd.cpio \
-    < /dev/null
+    -initrd ./initrd.cpio
