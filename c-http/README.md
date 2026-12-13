@@ -161,7 +161,6 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-                Calypso 0.17.0~5d38d108
 ```
 
 This means that the C HTTP server runs on Unikraft and waiting for connections.

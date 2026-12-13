@@ -235,7 +235,6 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-      Prometheus 0.14.0~c66cdc68-custom
 Received config (length 144):
 define($MAC0 52:54:00:12:34:56);
 /* End unikraft-provided MAC preamble */

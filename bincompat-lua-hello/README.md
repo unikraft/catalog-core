@@ -123,7 +123,6 @@ Oo   Oo  ___ (_) | __ __  __ _ ' _) :_
 oO   oO ' _ `| | |/ /  _)' _` | |_|  _)
 oOo oOO| | | | |   (| | | (_) |  _) :_
  OoOoO ._, ._:_:_,\_._,  .__,_:_, \___)
-                 Ijiraq 0.21.0~a4c494e8
 Hello from Lua on Unikraft!
 Lua 5.4
 sum=5050 pi=3.14
