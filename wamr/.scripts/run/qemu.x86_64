@@ -18,9 +18,15 @@ sudo kraft rm --all
 
 # Create CPIO archive to be used as the initrd.
 old="$PWD"
-cd "$rootfs"
-find -depth -print | tac | bsdcpio -o --format newc > "$old"/rootfs.cpio
-cd "$old"
+# Only replace rootfs.cpio once the new archive is complete.
+# Use a file list instead of a pipeline, which would hide a failure of find.
+files=$(mktemp) || exit 1
+trap 'rm -f "$files"' EXIT
+cd "$rootfs" || exit 1
+find . -print > "$files" || exit 1
+bsdcpio -o --format newc < "$files" > "$old"/rootfs.tmp.cpio || exit 1
+cd "$old" || exit 1
+mv rootfs.tmp.cpio rootfs.cpio || exit 1
 
 
 

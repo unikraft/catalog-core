@@ -2,7 +2,7 @@
 
 set -e
 
-rm -rf rootfs rootfs.tar initrd.cpio
+rm -rf rootfs rootfs.tar
 mkdir rootfs
 docker build -t unikraft-lua-fs .
 docker container rm -f unikraft-lua-container > /dev/null 2>&1 || true
@@ -10,4 +10,6 @@ docker container create --name unikraft-lua-container unikraft-lua-fs sh
 docker export unikraft-lua-container -o rootfs.tar
 tar xf rootfs.tar -C rootfs/
 docker container rm unikraft-lua-container
-./workdir/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
+# Only replace initrd.cpio once the new archive is complete.
+./workdir/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/
+mv initrd.tmp.cpio initrd.cpio

@@ -8,10 +8,11 @@ fi
 
 # Generate root filesystem from Dockerfile.
 rm -fr ./rootfs
-docker build -o ./rootfs -f Dockerfile .
+docker build -o ./rootfs -f Dockerfile . || exit 1
 
 # Pack filesystem as an initial ramdisk CPIO file.
-rm -f initrd.cpio
-../repos/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
+# Only replace initrd.cpio once the new archive is complete.
+../repos/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio || exit 1
 
 sudo xl create -c xen.x86_64.cfg

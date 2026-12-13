@@ -7,15 +7,18 @@ if test ! -f "workdir/build/java-hello_qemu-x86_64"; then
 fi
 
 # Build ELFs.
-mkdir rootfs
-docker build -t unikraft-java-fs .
-docker container create --name unikraft-java-container unikraft-java-fs sh
-docker export unikraft-java-container -o rootfs.tar
-tar xvf rootfs.tar -C rootfs/
+rm -rf rootfs rootfs.tar
+docker container rm -f unikraft-java-container > /dev/null 2>&1
+mkdir rootfs &&
+docker build -t unikraft-java-fs . &&
+docker container create --name unikraft-java-container unikraft-java-fs sh &&
+docker export unikraft-java-container -o rootfs.tar &&
+tar xvf rootfs.tar -C rootfs/ || exit 1
 
 # Pack filesystem as an initial ramdisk CPIO file.
-rm -f initrd.cpio
-../repos/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
+# Only replace initrd.cpio once the new archive is complete.
+../repos/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio || exit 1
 
 qemu-system-x86_64 \
     -nographic \

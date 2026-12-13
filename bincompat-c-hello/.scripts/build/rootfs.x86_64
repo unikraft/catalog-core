@@ -1,6 +1,7 @@
 #!/bin/sh
 
-rm -f initrd.cpio
-make -C rootfs/ clean
-make -C rootfs/
-./workdir/unikraft/support/scripts/mkcpio initrd.cpio ./rootfs/
+# Only replace initrd.cpio once the new archive is complete.
+make -C rootfs/ clean &&
+make -C rootfs/ &&
+./workdir/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio
