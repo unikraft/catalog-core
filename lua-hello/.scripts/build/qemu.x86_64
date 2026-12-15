@@ -1,0 +1,4 @@
+#!/bin/sh
+
+. ./.scripts/common.sh
+build_lua qemu.x86_64
