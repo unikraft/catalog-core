@@ -4,30 +4,23 @@ if test -z "$log_file"; then
     log_file="/dev/null"
 fi
 
+. ../.scripts/cleanup.sh
+
 clean_up()
 {
-    {
-    # Clean up any previous instances.
-    sudo pkill -9 qemu-system
-    sudo pkill -9 firecracker
-    kraft stop --all
-    kraft rm --all
-    sudo kraft stop --all
-    sudo kraft rm --all
-
-    # Remove previously created network interfaces.
-    sudo ip link set dev tap0 down
-    sudo ip link del dev tap0
-    sudo ip link set dev virbr0 down
-    sudo ip link del dev virbr0
-    } > /dev/null 2>&1
+    uk_clean_up
 }
 
 start_instance()
 {
-    # Start instance.
-    setsid --fork "$start_command" < /dev/null 1>&2 &
-    if test $? -ne 0; then
+    UK_IFACE_STATE_FILE=$(mktemp)
+    export UK_IFACE_STATE_FILE
+    trap clean_up EXIT INT TERM
+
+    # Start instance in its own process group so clean_up stops only this guest.
+    setsid "$start_command" < /dev/null 1>&2 &
+    UK_INSTANCE_PID=$!
+    if test -z "$UK_INSTANCE_PID"; then
         echo "Cannot start instance" 1>&2
         echo "FAILED"
         clean_up
@@ -37,9 +30,14 @@ start_instance()
 
 start_instance_timeout()
 {
-    # Start instance.
-    setsid --fork timeout -k 2 30 "$start_command" < /dev/null 1>&2 &
-    if test $? -ne 0; then
+    UK_IFACE_STATE_FILE=$(mktemp)
+    export UK_IFACE_STATE_FILE
+    trap clean_up EXIT INT TERM
+
+    # Start instance in its own process group so clean_up stops only this guest.
+    setsid timeout -k 2 30 "$start_command" < /dev/null 1>&2 &
+    UK_INSTANCE_PID=$!
+    if test -z "$UK_INSTANCE_PID"; then
         echo "Cannot start instance" 1>&2
         echo "FAILED"
         clean_up
