@@ -11,8 +11,19 @@ fi
 # Clean up previous instances.
 clean_up
 
-# Start instance.
-start_instance 2>&1 | grep "Facelift" 1>&2
+output_file=$(mktemp) || exit 1
+clean_up_with_log()
+{
+    clean_up
+    rm -f -- "$output_file"
+}
+trap clean_up_with_log EXIT
+trap 'clean_up_with_log; exit 130' INT TERM
+
+# Start instance in the parent shell so UK_INSTANCE_PID stays tracked.
+start_instance > "$output_file" 2>&1
+wait "$UK_INSTANCE_PID"
+grep "Facelift" "$output_file" 1>&2
 if test $? -ne 0; then
     echo "Wrong message printed." 1>&2
     echo "FAILED"
