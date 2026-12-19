@@ -29,18 +29,11 @@ if test ! -r /dev/kvm || test ! -w /dev/kvm; then
     exit 1
 fi
 
-{
-# Remove previously created network interfaces.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
-} > /dev/null 2>&1
-
+. ../.scripts/cleanup.sh
 # Create tap interface for Firecracker networking.
-sudo ip tuntap add dev tap0 mode tap
-sudo ip address add 172.44.0.1/24 dev tap0
-sudo ip link set dev tap0 up
+uk_setup_tap "$UK_TAP" "172.44.0.1/24" || exit 1
+trap uk_teardown_created_ifaces EXIT
+trap 'uk_teardown_created_ifaces; exit 130' INT TERM
 
 # Pack filesystem as an initial ramdisk CPIO file.
 # Only replace initrd.cpio once the new archive is complete.

@@ -25,16 +25,16 @@ make distclean
 wget -O /tmp/defconfig https://raw.githubusercontent.com/unikraft/catalog-core/refs/heads/main/c-http/.scripts/defconfig/qemu.x86_64
 UK_DEFCONFIG=/tmp/defconfig make defconfig
 make -j $(nproc)
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 sudo qemu-system-x86_64 \
     -nographic \
     -m 8 \
     -cpu max \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "c-http netdev.ip=172.44.0.2/24:172.44.0.1::: -- " \
     -kernel workdir/build/c-http_qemu-x86_64
 ```
@@ -51,17 +51,17 @@ make distclean
 wget -O /tmp/defconfig https://raw.githubusercontent.com/unikraft/catalog-core/refs/heads/main/c-http/.scripts/defconfig/qemu.arm64
 UK_DEFCONFIG=/tmp/defconfig make defconfig
 make -j $(nproc)
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 sudo qemu-system-aarch64 \
     -nographic \
     -machine virt \
     -m 8 \
     -cpu max \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "c-http netdev.ip=172.44.0.2/24:172.44.0.1::: -- " \
     -kernel workdir/build/c-http_qemu-arm64
 ```
@@ -171,14 +171,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create bridge interface for QEMU networking.
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 ```
 
 Now run the Unikraft image:
@@ -188,7 +188,7 @@ sudo qemu-system-x86_64 \
     -nographic \
     -m 8 \
     -cpu max \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "c-http netdev.ip=172.44.0.2/24:172.44.0.1::: -- " \
     -kernel workdir/build/c-http_qemu-x86_64
 ```
@@ -201,14 +201,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create bridge interface for QEMU networking.
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 ```
 
 Now run the Unikraft image:
@@ -219,7 +219,7 @@ sudo qemu-system-aarch64 \
     -machine virt \
     -m 8 \
     -cpu max \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "c-http netdev.ip=172.44.0.2/24:172.44.0.1::: -- " \
     -kernel workdir/build/c-http_qemu-arm64
 ```
@@ -232,14 +232,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create tap interface for Firecracker networking.
-sudo ip tuntap add dev tap0 mode tap
-sudo ip address add 172.44.0.1/24 dev tap0
-sudo ip link set dev tap0 up
+sudo ip tuntap add dev uktap0 mode tap
+sudo ip address add 172.44.0.1/24 dev uktap0
+sudo ip link set dev uktap0 up
 ```
 
 Now run the Unikraft image:
@@ -259,14 +259,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create tap interface for Firecracker networking.
-sudo ip tuntap add dev tap0 mode tap
-sudo ip address add 172.44.0.1/24 dev tap0
-sudo ip link set dev tap0 up
+sudo ip tuntap add dev uktap0 mode tap
+sudo ip address add 172.44.0.1/24 dev uktap0
+sudo ip link set dev uktap0 up
 ```
 
 Now run the Unikraft image:
@@ -286,14 +286,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create bridge interface for Xen networking.
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 ```
 
 Now run the Unikraft image:
@@ -310,14 +310,14 @@ To set up networking, use the commands below:
 
 ```console
 # Remove previously created network interfaces. Ignore missing device errors.
-sudo ip link set dev virbr0 down
-sudo ip link del dev virbr0
-sudo ip link set dev tap0 down
-sudo ip link del dev tap0
+sudo ip link set dev ukbr0 down
+sudo ip link del dev ukbr0
+sudo ip link set dev uktap0 down
+sudo ip link del dev uktap0
 # Create bridge interface for Xen networking.
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 ```
 
 Now run the Unikraft image:

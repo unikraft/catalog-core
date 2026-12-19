@@ -165,23 +165,25 @@ The application requires bridged networking and therefore `sudo`:
 sudo ./.scripts/run/qemu.x86_64
 ```
 
-The run script creates the `virbr0` bridge, assigns `172.44.0.1/24` to it and starts
+The run script creates the `ukbr0` bridge, assigns `172.44.0.1/24` to it and starts
 QEMU with a `virtio-net-pci` device.
+Both the run script and `./.scripts/test/run-and-check.sh` refuse to run if `ukbr0`
+already exists (override with `UK_BRIDGE` or stop the existing run first).
 The guest receives the address `172.44.0.2` through the `netdev.ip=` kernel command
 line argument.
 
 The equivalent manual command is:
 
 ```console
-sudo ip link add dev virbr0 type bridge
-sudo ip addr add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link add dev ukbr0 type bridge
+sudo ip addr add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 
 sudo qemu-system-x86_64 \
     -nographic \
     -m 256 \
     -cpu max \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "elfloader_qemu-x86_64 netdev.ip=172.44.0.2/24:172.44.0.1::: vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] -- /usr/bin/haproxy -db -f /etc/haproxy/haproxy.conf" \
     -kernel "workdir/base/build/elfloader_qemu-x86_64" \
     -initrd ./initrd.cpio

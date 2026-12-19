@@ -13,13 +13,15 @@ if test ! -f "$base_kernel"; then
     exit 1
 fi
 
-bridge="virbr0"
+. ../.scripts/cleanup.sh
+
+bridge="$UK_BRIDGE"
 host_ip="172.44.0.1"
 guest_ip="172.44.0.2"
 
-sudo ip link add dev "$bridge" type bridge 2>/dev/null
-sudo ip addr add "$host_ip/24" dev "$bridge" 2>/dev/null
-sudo ip link set dev "$bridge" up
+uk_setup_bridge "$bridge" "$host_ip/24" || exit 1
+trap uk_teardown_created_ifaces EXIT
+trap 'uk_teardown_created_ifaces; exit 130' INT TERM
 
 sudo qemu-system-x86_64 \
     -nographic \

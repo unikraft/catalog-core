@@ -16,14 +16,14 @@ make distclean
 wget -O /tmp/defconfig https://raw.githubusercontent.com/unikraft/catalog-core/refs/heads/main/click/.scripts/defconfig/qemu.x86_64
 UK_DEFCONFIG=/tmp/defconfig make defconfig
 make -j $(nproc)
-sudo ip link set dev virbr0 down 2> /dev/null
-sudo ip link del dev virbr0 2> /dev/null
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link set dev ukbr0 down 2> /dev/null
+sudo ip link del dev ukbr0 2> /dev/null
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 
 sudo qemu-system-x86_64 \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "netdev.ipv4_addr=172.44.0.2 netdev.ipv4_gw_addr=172.44.0.1 netdev.ipv4_subnet_mask=255.255.255.0 --" \
     -kernel workdir/build/click_qemu-x86_64 \
     -initrd helloworld.click \
@@ -40,14 +40,14 @@ make distclean
 wget -O /tmp/defconfig https://raw.githubusercontent.com/unikraft/catalog-core/refs/heads/main/click/.scripts/defconfig/qemu.arm64
 UK_DEFCONFIG=/tmp/defconfig make defconfig
 make -j $(nproc)
-sudo ip link set dev virbr0 down 2> /dev/null
-sudo ip link del dev virbr0 2> /dev/null
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link set dev ukbr0 down 2> /dev/null
+sudo ip link del dev ukbr0 2> /dev/null
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 
 sudo qemu-system-aarch64 \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "netdev.ipv4_addr=172.44.0.2 netdev.ipv4_gw_addr=172.44.0.1 netdev.ipv4_subnet_mask=255.255.255.0 --" \
     -kernel workdir/build/click_qemu-arm64 \
     -initrd helloworld.click \
@@ -202,11 +202,11 @@ The resulting image can be run with the `qemu-system-*` commands.
 In order to run the `click` helloworld application, you need to first set up a network bridge.
 To do this, you need the following commands:
 ```console
-sudo ip link set dev virbr0 down 2> /dev/null
-sudo ip link del dev virbr0 2> /dev/null
-sudo ip link add dev virbr0 type bridge
-sudo ip address add 172.44.0.1/24 dev virbr0
-sudo ip link set dev virbr0 up
+sudo ip link set dev ukbr0 down 2> /dev/null
+sudo ip link del dev ukbr0 2> /dev/null
+sudo ip link add dev ukbr0 type bridge
+sudo ip address add 172.44.0.1/24 dev ukbr0
+sudo ip link set dev ukbr0 up
 ```
 
 ## QEMU x86_64
@@ -215,7 +215,7 @@ To run the QEMU x86_64 build, use the commands below:
 
 ```console
 sudo qemu-system-x86_64 \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "netdev.ipv4_addr=172.44.0.2 netdev.ipv4_gw_addr=172.44.0.1 netdev.ipv4_subnet_mask=255.255.255.0 --" \
     -kernel workdir/build/click_qemu-x86_64 \
     -initrd helloworld.click \
@@ -259,7 +259,7 @@ To run the AArch64 build, use the commands below:
 
 ```console
 sudo qemu-system-aarch64 \
-    -netdev bridge,id=en0,br=virbr0 -device virtio-net-pci,netdev=en0 \
+    -netdev bridge,id=en0,br=ukbr0 -device virtio-net-pci,netdev=en0 \
     -append "netdev.ipv4_addr=172.44.0.2 netdev.ipv4_gw_addr=172.44.0.1 netdev.ipv4_subnet_mask=255.255.255.0 --" \
     -kernel workdir/build/click_qemu-arm64 \
     -initrd helloworld.click \
