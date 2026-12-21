@@ -53,6 +53,14 @@ To build them, select the C17 standard (or use an older GCC, as above):
 make CC="gcc -std=gnu17" -j $(nproc)
 ```
 
+For AArch64, pass the cross-compiler with the same option:
+
+```console
+make CC="aarch64-linux-gnu-gcc -std=gnu17" -j $(nproc)
+```
+
+Clang is not affected by this (checked by building `sqlite` with Clang 21).
+
 Before and while you are using this catalog, read about the [internals of Unikraft](https://unikraft.org/docs/internals).
 
 ## Requirements
