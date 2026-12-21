@@ -45,6 +45,14 @@ Older releases may also need an older compiler (e.g. `0.21.0` does not build wit
 Pass it as `CC` to `make` (`make CC=gcc-<version>`) or to the build scripts (`CC=/usr/bin/gcc-<version> ./.scripts/build/<plat>.<arch>`, see each application's `.scripts/README.md`).
 For AArch64, use the matching cross-compiler (`CC=/usr/bin/aarch64-linux-gnu-gcc-<version>`).
 
+GCC 15 defaults to the C23 standard, which breaks the build of applications that use `libmusl`, such as `nginx` and `redis`.
+The build stops with errors such as `posix_spawn.c: error: pointer type mismatch in conditional expression`.
+To build them, select the C17 standard (or use an older GCC, as above):
+
+```console
+make CC="gcc -std=gnu17" -j $(nproc)
+```
+
 Before and while you are using this catalog, read about the [internals of Unikraft](https://unikraft.org/docs/internals).
 
 ## Requirements
