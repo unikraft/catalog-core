@@ -47,17 +47,28 @@ For AArch64, use the matching cross-compiler (`CC=/usr/bin/aarch64-linux-gnu-gcc
 
 GCC 15 defaults to the C23 standard, which breaks the build of applications that use `libmusl`, such as `nginx` and `redis`.
 The build stops with errors such as `posix_spawn.c: error: pointer type mismatch in conditional expression`.
-To build them, select the C17 standard (or use an older GCC, as above):
+The root cause is in the core build, and [unikraft#1783](https://github.com/unikraft/unikraft/pull/1783) fixes it there.
+Until that pull request is merged, select the C17 standard (or use an older GCC, as above):
 
 ```console
-make CC="gcc -std=gnu17" -j $(nproc)
+UK_CFLAGS=-std=gnu17 make -j $(nproc)
 ```
 
-For AArch64, pass the cross-compiler with the same option:
+This leaves `CC` alone, so it is the same for native and cross builds.
+For AArch64, also pass the cross-compiler:
 
 ```console
-make CC="aarch64-linux-gnu-gcc -std=gnu17" -j $(nproc)
+UK_CFLAGS=-std=gnu17 make CC=aarch64-linux-gnu-gcc -j $(nproc)
 ```
+
+The build scripts take the same variable:
+
+```console
+UK_CFLAGS=-std=gnu17 ./.scripts/build/<plat>.<arch>
+```
+
+For AArch64, also pass `CC=aarch64-linux-gnu-gcc`.
+Passing the option through `CC` (`CC="gcc -std=gnu17"`) also works.
 
 Clang is not affected by this (checked by building `sqlite` with Clang 21).
 
