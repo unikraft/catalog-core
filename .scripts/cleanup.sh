@@ -95,24 +95,32 @@ uk_stop_process_group()
         return 0
     fi
 
+    # Skip signalling if the process group is already gone.
+    # Avoid plain `kill --` because dash and BusyBox sh reject `--` here.
+    if ! kill -0 "-$pgid" > /dev/null 2>&1 &&
+        ! sudo -n kill -0 -- "-$pgid" > /dev/null 2>&1; then
+        return 0
+    fi
+
     # Signal both as the current user and via sudo so root children in a mixed
     # process group (e.g. a shell wrapper launching `sudo qemu-system-*`) receive
     # the signal even if another process in the group is already owned by us.
-    kill -TERM -- "-$pgid" > /dev/null 2>&1
-    sudo kill -TERM -- "-$pgid" > /dev/null 2>&1
+    kill -TERM "-$pgid" > /dev/null 2>&1
+    sudo -n kill -TERM -- "-$pgid" > /dev/null 2>&1
 
     # Give the guest a brief chance to exit cleanly before SIGKILL.
     tries=0
     while test "$tries" -lt 20; do
-        if ! kill -0 -- "-$pgid" > /dev/null 2>&1 && ! sudo kill -0 -- "-$pgid" > /dev/null 2>&1; then
+        if ! kill -0 "-$pgid" > /dev/null 2>&1 &&
+            ! sudo -n kill -0 -- "-$pgid" > /dev/null 2>&1; then
             return 0
         fi
         sleep 0.1
         tries=$((tries + 1))
     done
 
-    kill -KILL -- "-$pgid" > /dev/null 2>&1
-    sudo kill -KILL -- "-$pgid" > /dev/null 2>&1
+    kill -KILL "-$pgid" > /dev/null 2>&1
+    sudo -n kill -KILL -- "-$pgid" > /dev/null 2>&1
 }
 
 uk_clean_up()
