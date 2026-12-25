@@ -1,0 +1,28 @@
+#!/bin/sh
+
+if test ! -f "workdir/build/mosquitto_qemu-arm64"; then
+    echo "No kernel file workdir/build/mosquitto_qemu-arm64." 1>&2
+    echo "Did you run ./.scripts/build/qemu.arm64 ?" 1>&2
+    exit 1
+fi
+
+. ../.scripts/cleanup.sh
+# Create bridge interface for guest networking.
+uk_setup_bridge "$UK_BRIDGE" "172.44.0.1/24" || exit 1
+trap uk_teardown_created_ifaces EXIT
+trap 'uk_teardown_created_ifaces; exit 130' INT TERM
+
+# Pack filesystem as an initial ramdisk CPIO file.
+# Only replace initrd.cpio once the new archive is complete.
+../repos/unikraft/support/scripts/mkcpio initrd.tmp.cpio ./rootfs/ &&
+mv initrd.tmp.cpio initrd.cpio || exit 1
+
+sudo qemu-system-aarch64 \
+    -nographic \
+    -machine virt \
+    -m 16 \
+    -cpu max \
+    -netdev bridge,id=en0,br="$UK_BRIDGE" -device virtio-net-pci,netdev=en0 \
+    -append "mosquitto netdev.ip=172.44.0.2/24:172.44.0.1::: -- -c /etc/mosquitto/mosquitto.conf" \
+    -kernel workdir/build/mosquitto_qemu-arm64 \
+    -initrd ./initrd.cpio
