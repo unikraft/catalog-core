@@ -71,8 +71,6 @@ In order to set up, configure, build and run Click on Unikraft, the following pa
 * `uuid-runtime`
 * `qemu-system-x86`
 * `qemu-system-arm`
-* `qemu-kvm`
-* `sgabios`
 * `gcc-aarch64-linux-gnu`
 
 On Ubuntu/Debian or other `apt`-based distributions, run the following command to install the requirements:
@@ -89,10 +87,8 @@ sudo apt install -y --no-install-recommends \
   git \
   wget \
   uuid-runtime \
-  qemu-kvm \
   qemu-system-x86 \
-  qemu-system-arm \
-  sgabios
+  qemu-system-arm
 ```
 
 Running Click Unikraft with QEMU requires networking support.
