@@ -24,7 +24,7 @@ qemu-system-x86_64 \
     -nographic \
     -m 256 \
     -cpu max \
-    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.10:/usr/local/lib/python3.10/site-packages\" ] -- /app/hello.py" \
+    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.13:/usr/local/lib/python3.13/site-packages\" ] -- /app/hello.py" \
     -kernel workdir/build/python3-hello_qemu-x86_64 \
     -initrd ./initrd.cpio
 ```
@@ -48,7 +48,7 @@ qemu-system-aarch64 \
     -machine virt \
     -m 256 \
     -cpu max \
-    -append "python3-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.10:/usr/local/lib/python3.10/site-packages\" ] -- /app/hello.py" \
+    -append "python3-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.13:/usr/local/lib/python3.13/site-packages\" ] -- /app/hello.py" \
     -kernel workdir/build/python3-hello_qemu-arm64 \
     -initrd ./initrd.cpio
 ```
@@ -181,7 +181,7 @@ qemu-system-x86_64 \
     -nographic \
     -m 256 \
     -cpu max \
-    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.10:/usr/local/lib/python3.10/site-packages\" ] -- /app/hello.py" \
+    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.13:/usr/local/lib/python3.13/site-packages\" ] -- /app/hello.py" \
     -kernel workdir/build/python3-hello_qemu-x86_64 \
     -initrd ./initrd.cpio
 ```
@@ -194,7 +194,7 @@ qemu-system-aarch64 \
     -machine virt \
     -m 256 \
     -cpu max \
-    -append "python3-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.10:/usr/local/lib/python3.10/site-packages\" ] -- /app/hello.py" \
+    -append "python3-hello_qemu-arm64 vfs.fstab=[ \"initrd0:/:extract::ramfs=1:\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.13:/usr/local/lib/python3.13/site-packages\" ] -- /app/hello.py" \
     -kernel workdir/build/python3-hello_qemu-arm64 \
     -initrd ./initrd.cpio
 ```
@@ -306,18 +306,18 @@ In order to use another program, potentially comprising of multiple source code 
 
 ### Use a Different Python Filesystem
 
-Based on the [`Dockerfile`](Dockerfile), the application uses a filesystem for version `3.10.11` of Python.
-This is because the Python interpreter build is for `3.10.11`, as seen [in the `Makefile.uk` for `unikraft/lib-python3`](https://github.com/unikraft/lib-python3/blob/staging/Makefile.uk#L54).
+Based on the [`Dockerfile`](Dockerfile), the application uses a filesystem for version `3.13.14` of Python.
+This is because the Python interpreter build is for `3.13.14`, as seen [in the `Makefile.uk` for `unikraft/lib-python3`](https://github.com/unikraft/lib-python3/blob/staging/Makefile.uk#L54).
 
-You can use another filesystem for another Python version, while still using the Python interpreter build for `3.10.11`.
+You can use another filesystem for another Python version, while still using the Python interpreter build for `3.13.14`.
 For example, to use the filesystem for Python `3.12.7`, do the following:
 
 1. Update the [`Dockerfile`](Dockerfile) to use `FROM python:3.12.7 ...`.
 
-1. Update the `COPY --from=base` line in the [`Dockerfile`](Dockerfile) to use `python3.12` instead of `python3.10`.
+1. Update the `COPY --from=base` line in the [`Dockerfile`](Dockerfile) to use `python3.12` instead of `python3.13`.
 
 1. Update the command line arguments for starting the virtual machine, to use an updated value for the `PYTHONPATH` environment variable.
-   As above, use `python3.12` instead of `python3.10`.
+   As above, use `python3.12` instead of `python3.13`.
 
 ### Use a Different Filesystem Type for QEMU
 
@@ -371,7 +371,7 @@ qemu-system-x86_64 \
     -cpu max \
     -fsdev local,id=myid,path=$(pwd)/9pfs-rootfs/,security_model=none \
     -device virtio-9p-pci,fsdev=myid,mount_tag=fs0 \
-    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"fs0:/:9pfs:::\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.10:/usr/local/lib/python3.10/site-packages\" ] -- /app/hello.py" \
+    -append "python3-hello_qemu-x86_64 vfs.fstab=[ \"fs0:/:9pfs:::\" ] env.vars=[ PYTHONPATH=\"/usr/local/lib/python3.13:/usr/local/lib/python3.13/site-packages\" ] -- /app/hello.py" \
     -kernel workdir/build/python3-hello_qemu-x86_64
 ```
 
