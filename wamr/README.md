@@ -48,8 +48,6 @@ In order to set up, configure, build and run wamr on Unikraft, the following pac
 * `wget`
 * `uuid-runtime`
 * `qemu-system-x86`
-* `qemu-kvm`
-* `sgabios`
 
 GCC >= 8 is required to build wamr on Unikraft.
 
@@ -66,9 +64,7 @@ $ apt-get install -y --no-install-recommends \
   git \
   wget \
   uuid-runtime \
-  qemu-kvm \
-  qemu-system-x86 \
-  sgabios
+  qemu-system-x86
 ```
 
 ### Set Up

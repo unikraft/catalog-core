@@ -89,8 +89,6 @@ In order to set up, configure, build and run applications on Unikraft using firs
 * `uuid-runtime`
 * `qemu-system-x86`
 * `qemu-system-arm`
-* `qemu-kvm`
-* `sgabios`
 * `gcc-aarch64-linux-gnu`
 * `g++-aarch64-linux-gnu`
 * `bsdcpio`
@@ -116,10 +114,8 @@ sudo apt install -y --no-install-recommends \
   wget \
   curl \
   uuid-runtime \
-  qemu-kvm \
   qemu-system-x86 \
   qemu-system-arm \
-  sgabios \
   libarchive-tools
 ```
 
