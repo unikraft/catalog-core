@@ -28,7 +28,7 @@ start_instance
 # Wait for start.
 sleep 3
 
-./.scripts/test/single.sh
+./.scripts/test/single.sh "$host" "$port"
 if test $? -ne 0; then
     exit 1
 fi
